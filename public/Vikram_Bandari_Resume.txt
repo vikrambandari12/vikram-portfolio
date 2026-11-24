@@ -1,0 +1,90 @@
+================================================================================
+VIKRAM BANDARI
+Backend Developer | .NET 8 / .NET 10 | Microservices | Fintech API Engineering
+Phone: +91-9703102392 | Email: vikrambandari99@gmail.com
+LinkedIn: linkedin.com/in/vikram-bandari-802a8b22a
+Location: Hyderabad, India
+================================================================================
+
+PROFESSIONAL SUMMARY
+Backend Developer with 4.7+ years of experience designing and delivering scalable, secure,
+high-availability enterprise and fintech applications with C#, ASP.NET Core (.NET 8 / .NET 10),
+Web API, and microservices architecture. Delivered 40+ production REST APIs across 8+ microservices
+and cut average API response time by ~25% through query optimization and Redis distributed caching.
+Built an RBI-compliant PPI wallet platform, a P2P Lender Portal with maker-checker approvals and
+KYC/AML onboarding, and a FASTag bank-integration API layer with centralized token management and
+payload encryption. Strong in YARP API Gateway, OAuth 2.0 / JWT, Entity Framework Core, PostgreSQL,
+SQL Server, Docker, Azure, IIS, and Windows Services, with a focus on clean architecture, SOLID
+principles, and measurable performance.
+
+TECHNICAL SKILLS
+- Languages & Frameworks: C#, ASP.NET Core (.NET 8 / .NET 10), ASP.NET Web API, ASP.NET MVC, .NET 6, .NET Framework 4.8, WCF, LINQ, async / await
+- API & Security: RESTful APIs, YARP API Gateway, Nginx, OAuth 2.0, JWT, MFA, Role-Based Access Control, Custom Middleware, Rate Limiting, Payload Encryption / Decryption, Swagger / OpenAPI
+- Databases & Caching: PostgreSQL, SQL Server, Redis, Entity Framework Core (Code-First & Database-First), ADO.NET, T-SQL, Stored Procedures, Query Optimization
+- Cloud & DevOps: Microsoft Azure, Docker, IIS, Windows Services, CI/CD Pipelines, Git, TFS
+- Architecture & Patterns: Microservices, API Gateway, Clean Architecture, Repository Pattern, Unit of Work, N-Tier, Maker-Checker Workflow, SOLID, OOP, Dependency Injection
+- Testing & Tools: NUnit, xUnit, Postman, Visual Studio, VS Code, JIRA, Agile / Scrum, AI-Assisted Development (Claude Code, GitHub Copilot)
+- Frontend: React 18, TypeScript, Vite, TanStack React Query, Axios, Angular, HTML, CSS, JavaScript
+
+PROFESSIONAL EXPERIENCE
+Software Engineer — Stt Pay Techs Private Limited (May 2025 – Present)
+- Designed and developed 40+ RESTful Web API endpoints in ASP.NET Core (.NET 8, migrating to .NET 10) across three fintech products: a PPI wallet platform, a P2P lending portal, and a FASTag portal.
+- Implemented YARP API Gateway for centralized routing, load balancing, and reverse proxy via Nginx across 8+ microservices.
+- Integrated OAuth 2.0 / JWT authentication and built custom middleware for request logging, error handling, and audit trails, reducing debugging time by ~40%.
+- Built a centralized token management and encryption / decryption layer for bank APIs, so consuming MVC applications send only the required parameters.
+- Used Redis as a distributed cache and token store for high-read endpoints and idempotency keys; optimized PostgreSQL queries via EF Core and ADO.NET to cut average response time by ~25%.
+- Containerized services with Docker, hosted APIs on IIS, and converted legacy .NET Framework 4.8 executables into Windows Services.
+
+Software Engineer — Probot Software Solutions Pvt. Ltd. (May 2022 – May 2025)
+- Built RESTful APIs and ASP.NET MVC controllers across 3+ enterprise applications in the automotive and asset-management domains.
+- Developed and integrated microservices using Web API, applying SOLID principles and N-Tier architecture for maintainability and scalability.
+- Implemented Entity Framework Core (Code-First & Database-First) and authored optimized T-SQL stored procedures, improving query performance by ~30%.
+- Wrote NUnit unit tests achieving 80%+ code coverage, managed source control with Git / TFS, and tracked issues in JIRA.
+- Deployed applications to Microsoft Azure and provided post-release production support within Agile sprint cycles.
+
+KEY PROJECTS
+FASTag Portal — Bank API Integration Layer (Aug 2026 – Present)
+ASP.NET Core Web API (.NET 8), .NET Framework 4.8, IIS, Windows Services, Encryption / Decryption, Token Management
+- Developing ASP.NET Core Web APIs that wrap the bank's FASTag APIs, which require an access token and a large set of request parameters.
+- Centralized token generation, encryption, and decryption, handling both client-side and bank-side encryption formats in one service.
+- Simplified the API contract for the MVC team: clients send only the required parameters in encrypted form; the backend decrypts, maps them to the bank's original parameters, and forwards the call.
+- Encrypted client credentials server-side before every outbound bank call, keeping secrets out of consuming applications.
+- Set up the application server, hosted the APIs on IIS, and converted legacy .NET Framework 4.8 executables into Windows Services running on it.
+
+Lender Portal — P2P Lending & Investor Platform (Jan 2026 – Jul 2026)
+ASP.NET Core (.NET 8), Microservices, YARP, EF Core 8, PostgreSQL, Redis, JWT / MFA, React 18, TypeScript, Vite, TanStack Query
+- Built a lending platform where borrower companies sourced from MOI Corp are reviewed in the Lender Admin Portal; admins approve or reject each company, and only approved companies appear to investors.
+- Implemented investor onboarding through self-registration and admin-assisted onboarding, with every investor approved by the lender admin before access.
+- Designed 8 microservices (19 .NET 8 projects) behind a YARP API Gateway: IAM, Investor Onboarding, KYC/AML, Approval, Company, Marketplace, and External Integration.
+- Built maker-checker approval workflows and an IAM service covering login, JWT tokens, MFA, password policy, roles, and portal-level access checks.
+- Developed the Marketplace service for loans, investment offers, investments, and repayments; delivered using AI-assisted development (Claude Code).
+
+MoiterWokz — RBI-Compliant Prepaid Payment Instrument (PPI) Platform (May 2025 – Dec 2025)
+ASP.NET Core (.NET 8 / .NET 10), Microservices, YARP, OAuth 2.0 / JWT, Redis, Nginx, Docker, PostgreSQL, EF Core, ADO.NET, React
+- Built an RBI-compliant PPI platform spanning 4 web portals (Admin, Customer, Partner, Merchant) and a Parent-Teen mobile app.
+- Implemented YARP API Gateway with OAuth 2.0, JWT middleware pipelines, and centralized audit logging across 8+ microservices.
+- Integrated Redis for distributed caching, session and token management, and rate-limit counters as concurrent traffic scaled.
+- Designed the data access layer with the Repository Pattern over PostgreSQL (EF Core and ADO.NET), validated in load testing for ~25% faster queries.
+
+AutoEasy — Dealership Management System (ISUZU) (Feb 2024 – May 2025)
+ASP.NET Core, MVC, Web API, Microservices, EF Core, SQL Server, Azure, Angular 17
+- Developed API endpoints and MVC controllers for inventory, vehicle sales, claims, and customer follow-up modules.
+- Managed EF Core Code-First migrations, T-SQL stored procedures, and Azure-hosted deployments.
+- Built role-based access control and JWT-secured endpoints, and integrated the API layer with the Angular 17 frontend during UAT.
+
+Falcon GS — Asset Management System (USA) (May 2023 – Feb 2024)
+ASP.NET Core, MVC, Web API, EF Core, SQL Server 2014, Angular 16
+- Built REST APIs for the employee-asset lifecycle covering allocation, termination workflows, and utilization reports.
+- Implemented audit-trail logging for every asset allocation and transfer, giving the client a traceable history for compliance reporting.
+- Optimized reporting queries using indexed views and paginated APIs; delivered NUnit-tested modules with EF Core Database-First.
+
+NFI — Manufacturing Order Processing System (USA) (May 2022 – Apr 2023)
+ASP.NET, C#, ADO.NET, WCF, SQL Server 2012
+- Developed WCF services and ADO.NET layers for real-time inventory queries and order fulfilment.
+- Designed SQL Server schemas and stored procedures, and implemented transactional order processing with rollback handling for concurrent updates.
+
+EDUCATION
+B.Tech — Mechanical Engineering, Malla Reddy College of Engineering & Technology (JNTU) 2022 | 62%
+
+LANGUAGES
+English (Professional), Hindi, Telugu, Tamil
