@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
@@ -28,99 +28,6 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
   const handlePrint = () => {
     window.print();
-  };
-
-  const handleDownloadTextResume = () => {
-    const resumeText = `========================================================================
-VIKRAM BANDARI
-Backend Developer | .NET 8 / .NET 10 | Microservices | Fintech API Engineering
-Phone: ${PERSONAL_INFO.phone} | Email: ${PERSONAL_INFO.email}
-LinkedIn: ${PERSONAL_INFO.linkedin}
-Location: ${PERSONAL_INFO.location}
-========================================================================
-
-PROFESSIONAL SUMMARY:
-${PERSONAL_INFO.summary}
-
-KEY HIGHLIGHTS:
-- 4.7+ Years of Experience in scalable, secure, high-availability enterprise and fintech applications
-- Delivered 40+ production REST APIs across 8+ microservices
-- Cut average API response time by ~25% through query optimization and Redis distributed caching
-- Reduced debugging time by ~40% through unified custom middleware
-- 80%+ Unit test coverage with NUnit
-
-TECHNICAL SKILLS:
-- Languages & Frameworks: C#, ASP.NET Core (.NET 8 / .NET 10), ASP.NET Web API, ASP.NET MVC, .NET 6, .NET Framework 4.8, WCF, LINQ, async / await
-- API & Security: RESTful APIs, YARP API Gateway, Nginx, OAuth 2.0, JWT, MFA, Role-Based Access Control, Custom Middleware, Rate Limiting, Payload Encryption / Decryption, Swagger / OpenAPI
-- Databases & Caching: PostgreSQL, SQL Server, Redis, Entity Framework Core (Code-First & Database-First), ADO.NET, T-SQL, Stored Procedures, Query Optimization
-- Cloud & DevOps: Microsoft Azure, Docker, IIS, Windows Services, CI/CD Pipelines, Git, TFS
-- Architecture & Patterns: Microservices, API Gateway, Clean Architecture, Repository Pattern, Unit of Work, N-Tier, Maker-Checker Workflow, SOLID, OOP, Dependency Injection
-- Testing & Tools: NUnit, xUnit, Postman, Visual Studio, VS Code, JIRA, Agile / Scrum, AI-Assisted Development (Claude Code, GitHub Copilot)
-- Frontend: React 18, TypeScript, Vite, TanStack React Query, Axios, Angular, HTML, CSS, JavaScript
-
-PROFESSIONAL EXPERIENCE:
-1. Software Engineer — Stt Pay Techs Private Limited (May 2025 – Present)
-- Designed and developed 40+ RESTful Web API endpoints in ASP.NET Core (.NET 8, migrating to .NET 10) across three fintech products: a PPI wallet platform, a P2P lending portal, and a FASTag portal.
-- Implemented YARP API Gateway for centralized routing, load balancing, and reverse proxy via Nginx across 8+ microservices.
-- Integrated OAuth 2.0 / JWT authentication and built custom middleware for request logging, error handling, and audit trails, reducing debugging time by ~40%.
-- Built a centralized token management and encryption / decryption layer for bank APIs, so consuming MVC applications send only the required parameters.
-- Used Redis as a distributed cache and token store for high-read endpoints and idempotency keys; optimized PostgreSQL queries via EF Core and ADO.NET to cut average response time by ~25%.
-- Containerized services with Docker, hosted APIs on IIS, and converted legacy .NET Framework 4.8 executables into Windows Services.
-
-2. Software Engineer — Probot Software Solutions Pvt. Ltd. (May 2022 – May 2025)
-- Built RESTful APIs and ASP.NET MVC controllers across 3+ enterprise applications in the automotive and asset-management domains.
-- Developed and integrated microservices using Web API, applying SOLID principles and N-Tier architecture for maintainability and scalability.
-- Implemented Entity Framework Core (Code-First & Database-First) and authored optimized T-SQL stored procedures, improving query performance by ~30%.
-- Wrote NUnit unit tests achieving 80%+ code coverage, managed source control with Git / TFS, and tracked issues in JIRA.
-- Deployed applications to Microsoft Azure and provided post-release production support within Agile sprint cycles.
-
-KEY PROJECTS:
-1. FASTag Portal — Bank API Integration Layer (Aug 2026 – Present)
-- Centralized token generation, encryption, and decryption handling both client-side and bank-side encryption formats in one service.
-- Simplified API contract for the MVC team: clients send only required parameters in encrypted form; backend decrypts, maps to 50+ bank parameters, and forwards call.
-- Encrypted client credentials server-side before outbound bank calls, keeping secrets out of consuming applications.
-- Set up application server, hosted APIs on IIS, and converted legacy .NET Framework 4.8 executables into Windows Services.
-
-2. Lender Portal — P2P Lending & Investor Platform (Jan 2026 – Jul 2026)
-- Built lending platform where borrower companies from MOI Corp are reviewed in Lender Admin Portal with admin approval workflows.
-- Implemented investor onboarding through self-registration and admin-assisted onboarding with maker-checker approvals.
-- Designed 8 microservices (19 .NET 8 projects) behind YARP API Gateway: IAM, Investor Onboarding, KYC/AML, Approval, Company, Marketplace, and External Integration.
-- Developed Marketplace service for loans, investment offers, investments, and repayments using Claude Code.
-
-3. MoiterWokz — RBI-Compliant Prepaid Payment Instrument (PPI) Platform (May 2025 – Dec 2025)
-- Built RBI-compliant PPI platform spanning 4 web portals and a Parent-Teen mobile app.
-- Implemented YARP API Gateway with OAuth 2.0, JWT pipelines, and audit logging across 8+ microservices.
-- Integrated Redis for distributed caching, session and token management, and rate-limiting.
-- Repository Pattern over PostgreSQL (EF Core and ADO.NET), cutting query response times by ~25%.
-
-4. AutoEasy — Dealership Management System (ISUZU) (Feb 2024 – May 2025)
-- APIs and MVC controllers for inventory, sales, claims, and customer follow-up modules.
-- EF Core Code-First migrations, T-SQL stored procedures, Azure-hosted deployment, RBAC & JWT security.
-
-5. Falcon GS — Asset Management System (USA) (May 2023 – Feb 2024)
-- REST APIs for employee-asset lifecycle covering allocation, termination, and utilization reports.
-- Audit-trail logging for every asset allocation and transfer; optimized queries using indexed views.
-
-6. NFI — Manufacturing Order Processing System (USA) (May 2022 – Apr 2023)
-- WCF services and ADO.NET for real-time inventory queries and order fulfilment.
-- SQL Server schemas, stored procedures, and transactional processing with rollback handling.
-
-EDUCATION:
-- B.Tech in Mechanical Engineering, Malla Reddy College of Engineering & Technology (JNTU) 2022 | 62%
-
-LANGUAGES:
-- English (Professional), Hindi, Telugu, Tamil
-`;
-
-    const blob = new Blob([resumeText], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Vikram_Bandari_Resume.txt';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
   };
 
   return (
@@ -162,14 +69,16 @@ LANGUAGES:
                 <span>Print / Save PDF</span>
               </button>
 
-              <button
-                onClick={handleDownloadTextResume}
+              {/* PDF Download — serves real PDF from public/assets/resume/resume.pdf */}
+              <a
+                href="/assets/resume/resume.pdf"
+                download="Vikram_Bandari_Resume.pdf"
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-cyan-400 to-indigo-400 text-dark-950 font-bold text-xs hover:shadow-glow-cyan transition-all"
-                title="Download formatted resume"
+                title="Download PDF Resume"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Download Resume</span>
-              </button>
+                <span>Download PDF</span>
+              </a>
 
               <button
                 onClick={onClose}
@@ -315,6 +224,16 @@ LANGUAGES:
                   {LANGUAGES_DATA.map((l) => `${l.language} (${l.proficiency.split(' ')[0]})`).join(', ')}
                 </p>
               </div>
+            </div>
+
+            {/* PDF Download notice */}
+            <div className="mt-4 pt-3 border-t border-white/5 text-[11px] text-slate-500">
+              <p>
+                <strong className="text-slate-400">📄 PDF Resume:</strong> Place your actual PDF at{' '}
+                <code className="text-cyan-400 font-mono">public/assets/resume/resume.pdf</code> — 
+                the Download PDF button above will serve it as{' '}
+                <code className="text-cyan-400 font-mono">Vikram_Bandari_Resume.pdf</code>.
+              </p>
             </div>
 
           </div>

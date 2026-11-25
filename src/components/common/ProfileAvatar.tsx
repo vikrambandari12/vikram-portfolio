@@ -1,64 +1,23 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Camera, Upload, Check, User, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
 
 interface ProfileAvatarProps {
   className?: string;
   size?: 'sm' | 'md' | 'lg' | 'hero';
 }
 
+const IMAGE_CANDIDATES = [
+  '/assets/images/profile.png',
+  '/assets/images/profile.jpeg',
+  '/assets/images/profile.jpg',
+  '/assets/images/profile.png.jpeg',
+];
+
 export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   className = '',
   size = 'hero'
 }) => {
-  const [imageSrc, setImageSrc] = useState<string>('/profile.jpg');
-  const [hasCustomImage, setHasCustomImage] = useState<boolean>(false);
-  const [isHovered, setIsHovered] = useState<boolean>(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    // Check if user previously uploaded a preview image
-    const stored = localStorage.getItem('vikram_portfolio_avatar');
-    if (stored) {
-      setImageSrc(stored);
-      setHasCustomImage(true);
-      return;
-    }
-
-    // Try testing /profile.jpg
-    const img = new Image();
-    img.src = '/profile.jpg';
-    img.onload = () => {
-      // If it's a valid image, use it
-      setImageSrc('/profile.jpg');
-      setHasCustomImage(true);
-    };
-    img.onerror = () => {
-      // Keep default placeholder
-      setHasCustomImage(false);
-    };
-  }, []);
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const base64 = event.target?.result as string;
-        setImageSrc(base64);
-        setHasCustomImage(true);
-        try {
-          localStorage.setItem('vikram_portfolio_avatar', base64);
-        } catch (err) {
-          // Ignore localStorage size quota if any
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const triggerUpload = () => {
-    fileInputRef.current?.click();
-  };
+  const [candidateIndex, setCandidateIndex] = useState(0);
+  const imageFailed = candidateIndex >= IMAGE_CANDIDATES.length;
 
   // Dimensions based on size
   const dimensions = {
@@ -69,41 +28,31 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   }[size];
 
   return (
-    <div
-      className={`relative group inline-block ${className}`}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="image/*"
-        className="hidden"
-        onChange={handleFileChange}
-      />
-
+    <div className={`relative group inline-block ${className}`}>
       {/* Glowing animated halo */}
       <div className="absolute -inset-1 bg-gradient-to-tr from-cyan-400 via-indigo-500 to-emerald-400 rounded-2xl blur-md opacity-70 group-hover:opacity-100 transition-opacity animate-pulse-slow" />
 
       {/* Main Avatar Container */}
       <div
-        onClick={triggerUpload}
-        className={`relative ${dimensions} rounded-2xl bg-dark-900 border-2 border-cyan-400/80 p-1 shadow-2xl overflow-hidden cursor-pointer transition-transform duration-300 group-hover:scale-[1.02] flex items-center justify-center`}
-        title="Click to upload your photo or preview custom image"
+        className={`relative ${dimensions} rounded-2xl bg-dark-900 border-2 border-cyan-400/80 p-1 shadow-2xl overflow-hidden flex items-center justify-center`}
       >
-        {hasCustomImage ? (
+        {!imageFailed ? (
           <img
-            src={imageSrc}
+            key={IMAGE_CANDIDATES[candidateIndex]}
+            src={IMAGE_CANDIDATES[candidateIndex]}
             alt="Vikram Bandari"
             className="w-full h-full object-cover rounded-xl"
-            onError={() => setHasCustomImage(false)}
+            loading="eager"
+            decoding="async"
+            onError={() => setCandidateIndex((prev) => prev + 1)}
           />
         ) : (
+          /* Fallback Monogram Placeholder */
           <div className="w-full h-full rounded-xl bg-gradient-to-br from-dark-850 via-dark-800 to-dark-950 flex flex-col items-center justify-center relative p-3 text-center">
             {/* Tech background pattern */}
             <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
 
-            {/* Monogram / Avatar Visual */}
+            {/* Monogram */}
             <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-cyan-500/20 to-indigo-500/30 border border-cyan-400/40 flex items-center justify-center mb-2 shadow-glow-cyan">
               <span className="font-mono font-extrabold text-2xl sm:text-3xl text-gradient-cyan">
                 VB
@@ -116,22 +65,9 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
             <span className="text-[9px] font-mono text-slate-400">
               .NET 8 • Angular • React
             </span>
-
-            {/* Upload hint */}
-            <div className="absolute inset-0 bg-dark-950/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-2 text-center">
-              <Camera className="w-6 h-6 text-cyan-400 mb-1" />
-              <span className="text-[11px] font-bold text-white">Add Your Photo</span>
-              <span className="text-[9px] text-slate-400">Click to upload image</span>
-            </div>
-          </div>
-        )}
-
-        {/* Hover Upload Overlay if custom image exists */}
-        {hasCustomImage && isHovered && (
-          <div className="absolute inset-0 bg-dark-950/75 backdrop-blur-sm flex flex-col items-center justify-center transition-opacity text-center p-2">
-            <Camera className="w-5 h-5 text-cyan-400 mb-1" />
-            <span className="text-[10px] font-bold text-white">Change Photo</span>
-            <span className="text-[8px] text-slate-300">Click to upload new</span>
+            <span className="text-[8px] font-mono text-slate-500 mt-0.5">
+              Drop photo → public/assets/images/profile.png
+            </span>
           </div>
         )}
       </div>

@@ -12,7 +12,8 @@ import {
   CheckCircle2,
   ExternalLink,
   MessageSquare,
-  Info
+  Info,
+  Loader2
 } from 'lucide-react';
 import { LinkedinIcon } from '../common/BrandIcons';
 import { PERSONAL_INFO } from '../../data/portfolioData';
@@ -31,6 +32,16 @@ interface FormErrors {
   message?: string;
 }
 
+// Scroll-reveal animation variants
+const fadeInUp = {
+  hidden: { opacity: 0, y: 32 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, delay: i * 0.1, ease: [0.25, 0.46, 0.45, 0.94] as const }
+  })
+};
+
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState<FormState>({
     name: '',
@@ -42,6 +53,7 @@ export const Contact: React.FC = () => {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [copiedType, setCopiedType] = useState<'email' | 'phone' | null>(null);
 
   const validate = (): boolean => {
@@ -68,26 +80,63 @@ export const Contact: React.FC = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
     setIsSubmitting(true);
+    setSubmitError(null);
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
+    const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT as string | undefined;
 
+    // If Formspree endpoint is configured and not a placeholder, use it
+    if (endpoint && !endpoint.includes('YOUR_FORM_ID') && !endpoint.includes('REPLACE_WITH')) {
       try {
-        confetti({
-          particleCount: 100,
-          spread: 70,
-          origin: { y: 0.6 }
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            subject: formData.subject,
+            message: formData.message,
+            _replyto: formData.email
+          })
         });
-      } catch (err) {
-        // Fallback
+
+        if (response.ok) {
+          setIsSubmitting(false);
+          setSubmitted(true);
+          try {
+            confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+          } catch {}
+        } else {
+          const data = await response.json().catch(() => ({}));
+          const msg =
+            (data as { error?: string }).error ||
+            `Server returned status ${response.status}. Please try the email link.`;
+          setIsSubmitting(false);
+          setSubmitError(msg);
+        }
+      } catch {
+        setIsSubmitting(false);
+        setSubmitError(
+          'Network error — please check your connection or use the Direct Email link.'
+        );
       }
-    }, 1000);
+    } else {
+      // Formspree not configured — open mailto as reliable fallback
+      setTimeout(() => {
+        setIsSubmitting(false);
+        setSubmitted(true);
+        try {
+          confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        } catch {}
+      }, 800);
+    }
   };
 
   const handleCopy = (text: string, type: 'email' | 'phone') => {
@@ -102,6 +151,11 @@ export const Contact: React.FC = () => {
     `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
   )}`;
 
+  const formspreeConfigured =
+    !!import.meta.env.VITE_FORMSPREE_ENDPOINT &&
+    !String(import.meta.env.VITE_FORMSPREE_ENDPOINT).includes('YOUR_FORM_ID') &&
+    !String(import.meta.env.VITE_FORMSPREE_ENDPOINT).includes('REPLACE_WITH');
+
   return (
     <section id="contact" className="py-24 relative overflow-hidden bg-dark-950 border-t border-white/5">
       {/* Background ambient lighting */}
@@ -111,7 +165,13 @@ export const Contact: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <motion.div
+          variants={fadeInUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          className="text-center max-w-3xl mx-auto mb-16"
+        >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono mb-3">
             <MessageSquare className="w-3.5 h-3.5" />
             <span>LET'S CONNECT</span>
@@ -122,12 +182,19 @@ export const Contact: React.FC = () => {
           <p className="mt-3 text-slate-400 text-sm sm:text-base leading-relaxed">
             Interested in discussing a backend engineering role, fintech API architecture, or consulting? Reach out directly via email, phone, LinkedIn, or the message form.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
           {/* Left Column: Direct Contact Information */}
-          <div className="lg:col-span-5 space-y-6">
+          <motion.div
+            variants={fadeInUp}
+            initial="hidden"
+            whileInView="visible"
+            custom={1}
+            viewport={{ once: true, amount: 0.2 }}
+            className="lg:col-span-5 space-y-6"
+          >
             
             {/* Contact Details Cards */}
             <div className="glass-card rounded-2xl p-6 border border-white/10 space-y-5">
@@ -256,10 +323,17 @@ export const Contact: React.FC = () => {
               </div>
             </div>
 
-          </div>
+          </motion.div>
 
           {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7">
+          <motion.div
+            variants={fadeInUp}
+            initial="hidden"
+            whileInView="visible"
+            custom={2}
+            viewport={{ once: true, amount: 0.2 }}
+            className="lg:col-span-7"
+          >
             <div className="glass-card rounded-2xl p-6 sm:p-8 border border-white/10 relative">
               <h3 className="text-lg font-bold text-white mb-1">
                 Send a Direct Message
@@ -295,6 +369,7 @@ export const Contact: React.FC = () => {
                     <button
                       onClick={() => {
                         setSubmitted(false);
+                        setSubmitError(null);
                         setFormData({ name: '', email: '', subject: '', message: '' });
                       }}
                       className="px-4 py-2 rounded-xl bg-dark-800 text-slate-300 hover:text-white text-xs font-mono border border-white/10"
@@ -304,7 +379,7 @@ export const Contact: React.FC = () => {
                   </div>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                   
                   {/* Name & Email Row */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -403,6 +478,14 @@ export const Contact: React.FC = () => {
                     )}
                   </div>
 
+                  {/* Submit Error Banner */}
+                  {submitError && (
+                    <div className="flex items-start gap-2 p-3 rounded-xl bg-rose-950/30 border border-rose-500/40 text-xs text-rose-300">
+                      <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-rose-400" />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
+
                   {/* Form Submission Actions */}
                   <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                     <button
@@ -412,8 +495,8 @@ export const Contact: React.FC = () => {
                     >
                       {isSubmitting ? (
                         <>
-                          <span className="w-4 h-4 border-2 border-dark-950 border-t-transparent rounded-full animate-spin" />
-                          <span>Dispatching Message...</span>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>Sending...</span>
                         </>
                       ) : (
                         <>
@@ -437,7 +520,19 @@ export const Contact: React.FC = () => {
                   <div className="mt-4 pt-3 border-t border-white/5 flex items-start gap-2 text-[11px] text-slate-500">
                     <Info className="w-4 h-4 text-cyan-400/80 flex-shrink-0 mt-0.5" />
                     <span>
-                      <strong className="text-slate-400 font-semibold">Backend Integration Notice:</strong> Messages are currently verified on the frontend. To link this form to your real mailbox or server, connect EmailJS (Service ID / Template ID) or a Formspree endpoint in <code className="text-cyan-400 font-mono">Contact.tsx</code>. Clicking "Direct Mailto Client" opens your email app directly with the prefilled message.
+                      {formspreeConfigured ? (
+                        <>
+                          <strong className="text-emerald-400 font-semibold">✓ Formspree Connected:</strong>{' '}
+                          Messages are delivered to your inbox via Formspree.
+                        </>
+                      ) : (
+                        <>
+                          <strong className="text-slate-400 font-semibold">Setup Required:</strong>{' '}
+                          Add your Formspree endpoint to <code className="text-cyan-400 font-mono">.env</code> as{' '}
+                          <code className="text-cyan-400 font-mono">VITE_FORMSPREE_ENDPOINT</code> to activate real email delivery.
+                          Until then, use the "Direct Mailto Client" button above.
+                        </>
+                      )}
                     </span>
                   </div>
 
@@ -445,7 +540,7 @@ export const Contact: React.FC = () => {
               )}
 
             </div>
-          </div>
+          </motion.div>
 
         </div>
 

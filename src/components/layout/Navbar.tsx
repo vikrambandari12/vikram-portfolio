@@ -13,12 +13,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
   const [activeSection, setActiveSection] = useState('hero');
 
   const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Architecture', href: '#architecture' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'About', id: 'about' },
+    { name: 'Skills', id: 'skills' },
+    { name: 'Architecture', id: 'architecture' },
+    { name: 'Experience', id: 'experience' },
+    { name: 'Projects', id: 'projects' },
+    { name: 'Contact', id: 'contact' },
   ];
 
   useEffect(() => {
@@ -41,9 +41,36 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  /**
+   * Smooth-scroll to a section by ID.
+   * Uses a small delay after closing the mobile drawer so the DOM reflows
+   * before scrolling — fixes the Android "menu covers section" bug.
+   */
+  const scrollToSection = (id: string, closeMobileMenu = false) => {
+    if (closeMobileMenu) {
+      setMobileMenuOpen(false);
+      // Allow drawer close animation to settle before scrolling
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) {
+          const offset = 80; // height of fixed navbar
+          const top = el.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      }, 300);
+    } else {
+      const el = document.getElementById(id);
+      if (el) {
+        const offset = 80;
+        const top = el.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+  };
 
   return (
     <header
@@ -56,9 +83,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <a
-            href="#hero"
+          <button
+            onClick={() => scrollToSection('hero')}
             className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
+            aria-label="Scroll to top"
           >
             <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 via-indigo-500/20 to-purple-500/20 p-0.5 border border-cyan-500/40 group-hover:border-cyan-400 transition-all shadow-sm group-hover:shadow-glow-cyan">
               <div className="w-full h-full bg-dark-900 rounded-[10px] flex items-center justify-center">
@@ -76,16 +104,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
                 .NET 8 / .NET 10 ARCHITECT
               </span>
             </div>
-          </a>
+          </button>
 
           {/* Desktop Nav Items */}
           <nav className="hidden md:flex items-center gap-1 lg:gap-2 bg-dark-900/60 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/5">
             {navLinks.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
+              const isActive = activeSection === link.id;
               return (
-                <a
+                <button
                   key={link.name}
-                  href={link.href}
+                  onClick={() => scrollToSection(link.id)}
                   className={`relative px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
                     isActive
                       ? 'text-cyan-300 font-semibold'
@@ -100,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
                     />
                   )}
                   <span className="relative z-10">{link.name}</span>
-                </a>
+                </button>
               );
             })}
           </nav>
@@ -116,13 +144,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
               <span>Resume</span>
             </button>
 
-            <a
-              href="#contact"
+            <button
+              onClick={() => scrollToSection('contact')}
               className="relative inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-lg text-dark-950 bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-300 hover:opacity-95 shadow-glow-cyan transition-all transform hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>Get in Touch</span>
               <ChevronRight className="w-3.5 h-3.5" />
-            </a>
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -157,40 +185,38 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
           >
             <div className="flex flex-col space-y-1">
               {navLinks.map((link) => (
-                <a
+                <button
                   key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                    activeSection === link.href.substring(1)
+                  onClick={() => scrollToSection(link.id, true)}
+                  className={`flex items-center justify-between w-full px-3 py-3 rounded-lg text-sm font-medium transition-colors text-left ${
+                    activeSection === link.id
                       ? 'text-cyan-300 bg-cyan-500/10 border-l-2 border-cyan-400'
                       : 'text-slate-300 hover:bg-white/5 hover:text-white'
                   }`}
                 >
                   <span>{link.name}</span>
                   <ChevronRight className="w-4 h-4 text-slate-500" />
-                </a>
+                </button>
               ))}
 
               <div className="pt-4 mt-2 border-t border-white/10 flex flex-col gap-2">
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    onOpenResumeModal();
+                    setTimeout(onOpenResumeModal, 300);
                   }}
                   className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg text-sm font-medium bg-dark-800 text-slate-200 border border-white/10 hover:border-cyan-500/40"
                 >
                   <FileText className="w-4 h-4 text-cyan-400" />
-                  <span>Preview & Download Resume</span>
+                  <span>Preview &amp; Download Resume</span>
                 </button>
-                <a
-                  href="#contact"
-                  onClick={() => setMobileMenuOpen(false)}
+                <button
+                  onClick={() => scrollToSection('contact', true)}
                   className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg text-sm font-semibold text-dark-950 bg-gradient-to-r from-cyan-400 to-indigo-400"
                 >
                   <span>Contact Vikram</span>
                   <ChevronRight className="w-4 h-4" />
-                </a>
+                </button>
               </div>
             </div>
           </motion.div>

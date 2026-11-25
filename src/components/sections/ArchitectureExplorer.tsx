@@ -68,7 +68,13 @@ export const ArchitectureExplorer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] }}
+          viewport={{ once: true, amount: 0.3 }}
+          className="text-center max-w-3xl mx-auto mb-16"
+        >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono mb-3">
             <Workflow className="w-3.5 h-3.5" />
             <span>INTERACTIVE SYSTEM ARCHITECTURE</span>
@@ -79,7 +85,7 @@ export const ArchitectureExplorer: React.FC = () => {
           <p className="mt-3 text-slate-400 text-sm sm:text-base leading-relaxed">
             Click on any architectural node to inspect how high-concurrency requests flow from client portals through YARP Gateway, custom security middleware, and Redis-cached persistence.
           </p>
-        </div>
+        </motion.div>
 
         {/* Interactive Pipeline Diagram */}
         <div className="mb-10">

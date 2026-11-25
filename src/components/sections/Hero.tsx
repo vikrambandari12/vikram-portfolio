@@ -173,29 +173,43 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="flex flex-wrap items-center gap-4 pt-1"
             >
-              <a
-                href="#projects"
+              <button
+                onClick={() => {
+                  const el = document.getElementById('projects');
+                  if (el) {
+                    const top = el.getBoundingClientRect().top + window.scrollY - 80;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                  }
+                }}
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm text-dark-950 bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-300 hover:shadow-glow-cyan transition-all transform hover:-translate-y-0.5 active:translate-y-0"
               >
                 <span>View My Work</span>
                 <ArrowRight className="w-4 h-4" />
-              </a>
-
-              <button
-                onClick={onOpenResumeModal}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-dark-900/90 hover:bg-dark-800 border border-white/10 hover:border-cyan-500/50 shadow-md transition-all transform hover:-translate-y-0.5 active:translate-y-0"
-              >
-                <Download className="w-4 h-4 text-cyan-400" />
-                <span>Download Resume</span>
               </button>
 
               <a
-                href="#contact"
+                href="/assets/resume/resume.pdf"
+                download="Vikram_Bandari_Resume.pdf"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-dark-900/90 hover:bg-dark-800 border border-white/10 hover:border-cyan-500/50 shadow-md transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+                title="Download Vikram's Resume (PDF)"
+              >
+                <Download className="w-4 h-4 text-cyan-400" />
+                <span>Download Resume</span>
+              </a>
+
+              <button
+                onClick={() => {
+                  const el = document.getElementById('contact');
+                  if (el) {
+                    const top = el.getBoundingClientRect().top + window.scrollY - 80;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                  }
+                }}
                 className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl font-medium text-sm text-slate-300 hover:text-cyan-300 transition-colors"
               >
                 <span>Contact Me</span>
                 <ArrowRight className="w-4 h-4 text-slate-500" />
-              </a>
+              </button>
             </motion.div>
 
             {/* Social & Contact Links */}

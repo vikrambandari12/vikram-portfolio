@@ -1,5 +1,23 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 32 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, delay: i * 0.15, ease: [0.25, 0.46, 0.45, 0.94] as const }
+  })
+};
+
+const slideInLeft = {
+  hidden: { opacity: 0, x: -24 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.5, delay: i * 0.15, ease: [0.25, 0.46, 0.45, 0.94] as const }
+  })
+};
 import {
   Briefcase,
   Calendar,
@@ -31,7 +49,13 @@ export const Experience: React.FC = () => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <motion.div
+          variants={fadeInUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          className="text-center max-w-3xl mx-auto mb-16"
+        >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono mb-3">
             <Briefcase className="w-3.5 h-3.5" />
             <span>CAREER TRAJECTORY</span>
@@ -42,7 +66,7 @@ export const Experience: React.FC = () => {
           <p className="mt-3 text-slate-400 text-sm sm:text-base leading-relaxed">
             4.7+ years delivering mission-critical backend systems across fintech payment platforms, bank integration layers, and automotive enterprise solutions.
           </p>
-        </div>
+        </motion.div>
 
         {/* Timeline Container */}
         <div className="relative border-l-2 border-cyan-500/30 ml-4 sm:ml-8 space-y-12">
@@ -50,7 +74,15 @@ export const Experience: React.FC = () => {
             const isExpanded = expandedId === exp.id;
 
             return (
-              <div key={exp.id} className="relative pl-6 sm:pl-10">
+              <motion.div
+                key={exp.id}
+                variants={slideInLeft}
+                initial="hidden"
+                whileInView="visible"
+                custom={index}
+                viewport={{ once: true, amount: 0.15 }}
+                className="relative pl-6 sm:pl-10"
+              >
                 {/* Timeline Node Icon */}
                 <div className={`absolute -left-[17px] top-1.5 w-8 h-8 rounded-xl border flex items-center justify-center transition-all ${
                   exp.current
@@ -192,7 +224,7 @@ export const Experience: React.FC = () => {
                   </div>
 
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

@@ -1,5 +1,33 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+
+// Reusable scroll-reveal variants
+const fadeInUp = {
+  hidden: { opacity: 0, y: 36 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, delay: i * 0.12, ease: [0.25, 0.46, 0.45, 0.94] as const }
+  })
+};
+
+const fadeInLeft = {
+  hidden: { opacity: 0, x: -32 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.55, delay: i * 0.1, ease: [0.25, 0.46, 0.45, 0.94] as const }
+  })
+};
+
+const fadeInRight = {
+  hidden: { opacity: 0, x: 32 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.55, delay: i * 0.1, ease: [0.25, 0.46, 0.45, 0.94] as const }
+  })
+};
 import {
   Zap,
   Layers,
@@ -58,7 +86,13 @@ export const About: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <motion.div
+          variants={fadeInUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          className="text-center max-w-3xl mx-auto mb-16"
+        >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono mb-3">
             <Cpu className="w-3.5 h-3.5" />
             <span>ABOUT & CAREER BACKGROUND</span>
@@ -69,13 +103,20 @@ export const About: React.FC = () => {
           <p className="mt-3 text-slate-400 text-sm sm:text-base leading-relaxed">
             Delivering robust enterprise microservices, secure API gateways, and modern client integrations with clean architecture across any industry domain.
           </p>
-        </div>
+        </motion.div>
 
         {/* Top Split: Professional Summary & Engineering Pillars */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
           
           {/* Left Column: Detailed Bio & Philosophy */}
-          <div className="lg:col-span-7 space-y-6">
+          <motion.div
+            variants={fadeInLeft}
+            initial="hidden"
+            whileInView="visible"
+            custom={1}
+            viewport={{ once: true, amount: 0.2 }}
+            className="lg:col-span-7 space-y-6"
+          >
             <div className="glass-card rounded-2xl p-6 sm:p-8 border border-white/10 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl pointer-events-none" />
               
@@ -164,10 +205,17 @@ export const About: React.FC = () => {
               </div>
             </div>
 
-          </div>
+          </motion.div>
 
           {/* Right Column: 4 Engineering Pillars */}
-          <div className="lg:col-span-5 grid grid-cols-1 gap-4">
+          <motion.div
+            variants={fadeInRight}
+            initial="hidden"
+            whileInView="visible"
+            custom={2}
+            viewport={{ once: true, amount: 0.2 }}
+            className="lg:col-span-5 grid grid-cols-1 gap-4"
+          >
             {pillars.map((pillar, i) => {
               const Icon = pillar.icon;
               return (
@@ -221,7 +269,7 @@ export const About: React.FC = () => {
               </div>
             </div>
 
-          </div>
+          </motion.div>
 
         </div>
 

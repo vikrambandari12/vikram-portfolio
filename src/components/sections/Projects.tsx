@@ -1,5 +1,15 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 36, scale: 0.97 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.5, delay: i * 0.1, ease: [0.25, 0.46, 0.45, 0.94] as const }
+  })
+};
 import {
   FolderGit2,
   Calendar,
@@ -179,7 +189,13 @@ export const Projects: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <motion.div
+          variants={cardVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          className="text-center max-w-3xl mx-auto mb-14"
+        >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono mb-3">
             <FolderGit2 className="w-3.5 h-3.5" />
             <span>FEATURED PROJECTS</span>
@@ -190,7 +206,7 @@ export const Projects: React.FC = () => {
           <p className="mt-3 text-slate-400 text-sm sm:text-base leading-relaxed">
             Scalable fintech solutions, banking integration layers, and enterprise microservices delivered with strict security compliance and proven performance.
           </p>
-        </div>
+        </motion.div>
 
         {/* Filter Category Tabs */}
         <div className="flex items-center justify-center gap-2 mb-12 flex-wrap">

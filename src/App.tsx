@@ -1,14 +1,23 @@
-import { useState } from 'react';
+import { useState, lazy, Suspense } from 'react';
 import { Navbar } from './components/layout/Navbar';
 import { Hero } from './components/sections/Hero';
-import { About } from './components/sections/About';
-import { ArchitectureExplorer } from './components/sections/ArchitectureExplorer';
-import { Skills } from './components/sections/Skills';
-import { Experience } from './components/sections/Experience';
-import { Projects } from './components/sections/Projects';
-import { Contact } from './components/sections/Contact';
 import { Footer } from './components/layout/Footer';
 import { ResumeModal } from './components/modals/ResumeModal';
+
+// Lazy-load non-critical sections for faster initial render
+const About = lazy(() => import('./components/sections/About').then(m => ({ default: m.About })));
+const ArchitectureExplorer = lazy(() => import('./components/sections/ArchitectureExplorer').then(m => ({ default: m.ArchitectureExplorer })));
+const Skills = lazy(() => import('./components/sections/Skills').then(m => ({ default: m.Skills })));
+const Experience = lazy(() => import('./components/sections/Experience').then(m => ({ default: m.Experience })));
+const Projects = lazy(() => import('./components/sections/Projects').then(m => ({ default: m.Projects })));
+const Contact = lazy(() => import('./components/sections/Contact').then(m => ({ default: m.Contact })));
+
+// Minimal loading fallback for each lazy section
+const SectionFallback = () => (
+  <div className="py-24 flex items-center justify-center">
+    <div className="w-6 h-6 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
+  </div>
+);
 
 export function App() {
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
@@ -20,26 +29,33 @@ export function App() {
 
       {/* Main Content Sections */}
       <main className="flex-grow">
-        {/* Hero Landing */}
+        {/* Hero Landing — eagerly loaded for first paint */}
         <Hero onOpenResumeModal={() => setIsResumeModalOpen(true)} />
 
-        {/* About Me & Engineering Philosophy */}
-        <About />
+        {/* Lazy-loaded below-fold sections */}
+        <Suspense fallback={<SectionFallback />}>
+          <About />
+        </Suspense>
 
-        {/* Interactive Microservices Architecture Blueprint */}
-        <ArchitectureExplorer />
+        <Suspense fallback={<SectionFallback />}>
+          <ArchitectureExplorer />
+        </Suspense>
 
-        {/* Technical Skills Taxonomy */}
-        <Skills />
+        <Suspense fallback={<SectionFallback />}>
+          <Skills />
+        </Suspense>
 
-        {/* Work Experience Timeline */}
-        <Experience />
+        <Suspense fallback={<SectionFallback />}>
+          <Experience />
+        </Suspense>
 
-        {/* Featured Projects Showcase with Architectural Diagrams */}
-        <Projects />
+        <Suspense fallback={<SectionFallback />}>
+          <Projects />
+        </Suspense>
 
-        {/* Contact Information & Validated Message Form */}
-        <Contact />
+        <Suspense fallback={<SectionFallback />}>
+          <Contact />
+        </Suspense>
       </main>
 
       {/* Site Footer */}

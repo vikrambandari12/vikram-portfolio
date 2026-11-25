@@ -1,5 +1,14 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 32 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, delay: i * 0.08, ease: [0.25, 0.46, 0.45, 0.94] as const }
+  })
+};
 import {
   Code2,
   Search,
@@ -65,7 +74,13 @@ export const Skills: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
+        <motion.div
+          variants={fadeInUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          className="text-center max-w-3xl mx-auto mb-10"
+        >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono mb-3">
             <Code2 className="w-3.5 h-3.5" />
             <span>TECHNICAL PROFICIENCY & SPECIALIZATION</span>
@@ -76,7 +91,7 @@ export const Skills: React.FC = () => {
           <p className="mt-3 text-slate-400 text-sm sm:text-base leading-relaxed">
             Balanced capability: <strong>75% Backend & Cloud Architecture</strong> (.NET 8/10, C#, Microservices, YARP, Redis, PostgreSQL, Azure) + <strong>25% Modern Frontend Integration</strong> (Angular 16/17 & React 18 with TypeScript) — readily adaptable to any industry domain.
           </p>
-        </div>
+        </motion.div>
 
         {/* 75% / 25% Ratio Visual Bar */}
         <div className="max-w-3xl mx-auto mb-12 p-4 rounded-xl bg-dark-900/90 border border-cyan-500/20">
@@ -244,3 +259,4 @@ export const Skills: React.FC = () => {
     </section>
   );
 };
+
