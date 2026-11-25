@@ -9,7 +9,7 @@ export const PERSONAL_INFO = {
   phone: "+91-9703102392",
   email: "vikrambandari99@gmail.com",
   linkedin: "https://linkedin.com/in/vikram-bandari-802a8b22a",
-  github: "https://github.com/vikrambandari", // Standard clean profile link
+  github: "https://github.com/vikrambandari12", // Standard clean profile link
   location: "Hyderabad, India",
   openTo: "Full-Time Backend / Full-Stack Roles (Open to Any Domain: Fintech, SaaS, Healthcare, E-Commerce, Enterprise)",
   availabilityTag: "Available for .NET & Backend Roles • Adaptable to Any Domain",
