@@ -340,7 +340,7 @@ export const Contact: React.FC = () => {
             </div>
 
             {/* Availability Callout */}
-            <div className="glass-card rounded-xl p-5 border border-emerald-500/20 bg-emerald-950/10 flex items-start gap-3">
+            {/* <div className="glass-card rounded-xl p-5 border border-emerald-500/20 bg-emerald-950/10 flex items-start gap-3">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping mt-1 flex-shrink-0" />
               <div>
                 <h4 className="text-xs font-mono font-bold text-emerald-300 uppercase">
@@ -350,7 +350,7 @@ export const Contact: React.FC = () => {
                   Ready to contribute to senior backend engineering, .NET 8/10 microservices, and modern full-stack integrations (75% .NET + 25% Angular/React) across any industry domain (Fintech, SaaS, Healthcare, E-Commerce, Automotive, Logistics, Enterprise Cloud).
                 </p>
               </div>
-            </div>
+            </div> */}
 
           </motion.div>
 
@@ -546,7 +546,7 @@ export const Contact: React.FC = () => {
                   </div>
 
                   {/* Backend Integration Disclosure Note */}
-                  <div className="mt-4 pt-3 border-t border-white/5 flex items-start gap-2 text-[11px] text-slate-500">
+                  {/* <div className="mt-4 pt-3 border-t border-white/5 flex items-start gap-2 text-[11px] text-slate-500">
                     <Info className="w-4 h-4 text-cyan-400/80 flex-shrink-0 mt-0.5" />
                     <span>
                       {formspreeConfigured ? (
@@ -563,7 +563,7 @@ export const Contact: React.FC = () => {
                         </>
                       )}
                     </span>
-                  </div>
+                  </div> */}
 
                 </form>
               )}
