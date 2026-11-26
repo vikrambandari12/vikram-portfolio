@@ -8,7 +8,7 @@ import {
   Phone,
   FileText
 } from 'lucide-react';
-import { LinkedinIcon } from '../common/BrandIcons';
+import { LinkedinIcon, GithubIcon } from '../common/BrandIcons';
 import {
   PERSONAL_INFO,
   SKILL_CATEGORIES,
@@ -121,6 +121,16 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 >
                   <LinkedinIcon className="w-3.5 h-3.5" />
                   linkedin.com/in/vikram-bandari
+                </a>
+                <span>•</span>
+                <a
+                  href={PERSONAL_INFO.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1 text-cyan-400 hover:underline"
+                >
+                  <GithubIcon className="w-3.5 h-3.5" />
+                  github.com/vikrambandari12
                 </a>
               </div>
             </div>

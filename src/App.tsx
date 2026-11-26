@@ -11,6 +11,7 @@ const Skills = lazy(() => import('./components/sections/Skills').then(m => ({ de
 const Experience = lazy(() => import('./components/sections/Experience').then(m => ({ default: m.Experience })));
 const Projects = lazy(() => import('./components/sections/Projects').then(m => ({ default: m.Projects })));
 const Contact = lazy(() => import('./components/sections/Contact').then(m => ({ default: m.Contact })));
+const PortfolioChatbot = lazy(() => import('./components/chat/PortfolioChatbot').then(m => ({ default: m.PortfolioChatbot })));
 
 // Minimal loading fallback for each lazy section
 const SectionFallback = () => (
@@ -66,6 +67,11 @@ export function App() {
         isOpen={isResumeModalOpen}
         onClose={() => setIsResumeModalOpen(false)}
       />
+
+      {/* Floating AI Portfolio Assistant */}
+      <Suspense fallback={null}>
+        <PortfolioChatbot />
+      </Suspense>
     </div>
   );
 }

@@ -80,6 +80,96 @@
     -webkit-text-fill-color: transparent;
   }
 
+  /* Seamless Marquee / Continuous Carousel */
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 75s linear infinite;
+  }
+
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  /* Flowing SVG Line Animation for Architecture */
+  @keyframes flowingLine {
+    0% {
+      stroke-dashoffset: 24;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .animate-flowing-line {
+    stroke-dasharray: 6 6;
+    animation: flowingLine 1.5s linear infinite;
+  }
+
+  /* Subtle moving timeline beam */
+  @keyframes timelineBeam {
+    0% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    30% {
+      opacity: 1;
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+  }
+
+  .animate-timeline-beam {
+    animation: timelineBeam 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  /* Subtle floating ambient elements */
+  @keyframes subtleFloat1 {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+  }
+
+  @keyframes subtleFloat2 {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(14px) rotate(-3deg); }
+  }
+
+  .animate-subtle-float-1 {
+    animation: subtleFloat1 7s ease-in-out infinite;
+  }
+
+  .animate-subtle-float-2 {
+    animation: subtleFloat2 9s ease-in-out infinite;
+  }
+
+  /* Reduced Motion Accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee {
+      animation: none !important;
+      transform: none !important;
+    }
+    .animate-flowing-line,
+    .animate-timeline-beam,
+    .animate-subtle-float-1,
+    .animate-subtle-float-2 {
+      animation: none !important;
+    }
+  }
+
   .text-gradient-indigo {
     background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #38bdf8 100%);
     -webkit-background-clip: text;

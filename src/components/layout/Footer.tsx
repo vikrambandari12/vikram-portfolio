@@ -51,7 +51,7 @@ export const Footer: React.FC = () => {
                 <GithubIcon className="w-4 h-4" />
               </a>
               <a
-                href={`mailto:${PERSONAL_INFO.email}`}
+                href={`mail to:${PERSONAL_INFO.email}`}
                 className="w-9 h-9 rounded-lg bg-dark-850 border border-white/10 flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 transition-colors"
                 aria-label="Email Vikram Bandari"
               >

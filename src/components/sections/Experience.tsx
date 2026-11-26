@@ -70,6 +70,11 @@ export const Experience: React.FC = () => {
 
         {/* Timeline Container */}
         <div className="relative border-l-2 border-cyan-500/30 ml-4 sm:ml-8 space-y-12">
+          {/* Moving timeline indicator beam */}
+          <div className="absolute top-0 bottom-0 -left-[2px] w-1 overflow-hidden pointer-events-none">
+            <div className="w-full h-36 bg-gradient-to-b from-transparent via-cyan-400 to-transparent animate-timeline-beam opacity-90 shadow-glow-cyan" />
+          </div>
+
           {WORK_EXPERIENCE.map((exp, index) => {
             const isExpanded = expandedId === exp.id;
 
@@ -84,20 +89,20 @@ export const Experience: React.FC = () => {
                 className="relative pl-6 sm:pl-10"
               >
                 {/* Timeline Node Icon */}
-                <div className={`absolute -left-[17px] top-1.5 w-8 h-8 rounded-xl border flex items-center justify-center transition-all ${
+                <div className={`absolute -left-[17px] top-1.5 w-8 h-8 rounded-xl border flex items-center justify-center transition-all duration-300 ${
                   exp.current
-                    ? 'bg-dark-900 border-cyan-400 text-cyan-400 shadow-glow-cyan'
-                    : 'bg-dark-900 border-white/20 text-slate-400'
+                    ? 'bg-dark-900 border-cyan-400 text-cyan-400 shadow-glow-cyan ring-4 ring-cyan-500/20'
+                    : 'bg-dark-900 border-white/20 text-slate-400 hover:border-cyan-400/50'
                 }`}>
                   {exp.current ? (
-                    <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse shadow-glow-cyan" />
                   ) : (
                     <Building2 className="w-4 h-4 text-slate-400" />
                   )}
                 </div>
 
                 {/* Experience Card */}
-                <div className="glass-card rounded-2xl p-6 sm:p-8 border border-white/10 hover:border-cyan-500/40 transition-all shadow-xl">
+                <div className="glass-card rounded-2xl p-6 sm:p-8 border border-white/10 hover:border-cyan-400/50 hover:-translate-y-1 hover:shadow-[0_16px_36px_-12px_rgba(6,182,212,0.25)] transition-all duration-300 shadow-xl">
                   
                   {/* Top Header Row */}
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">

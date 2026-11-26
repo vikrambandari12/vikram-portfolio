@@ -15,7 +15,7 @@ import {
   Info,
   Loader2
 } from 'lucide-react';
-import { LinkedinIcon } from '../common/BrandIcons';
+import { LinkedinIcon, GithubIcon } from '../common/BrandIcons';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 
 interface FormState {
@@ -292,6 +292,35 @@ export const Contact: React.FC = () => {
                 </a>
               </div>
 
+              {/* GitHub Card */}
+              <div className="bg-dark-900/90 rounded-xl p-4 border border-white/5 flex items-center justify-between group hover:border-cyan-500/30 transition-colors">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-dark-800 border border-white/10 flex items-center justify-center text-slate-300">
+                    <GithubIcon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-mono text-slate-400 block">GitHub Profile</span>
+                    <a
+                      href={PERSONAL_INFO.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-semibold text-white hover:text-cyan-300 transition-colors flex items-center gap-1"
+                    >
+                      <span>vikrambandari12</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
+                    </a>
+                  </div>
+                </div>
+                <a
+                  href={PERSONAL_INFO.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-lg bg-dark-800 text-xs font-mono text-cyan-400 hover:bg-dark-750 border border-white/5"
+                >
+                  View ➔
+                </a>
+              </div>
+
               {/* Location Card */}
               <div className="bg-dark-900/90 rounded-xl p-4 border border-white/5 flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-dark-800 flex items-center justify-center text-slate-400">
@@ -392,10 +421,10 @@ export const Contact: React.FC = () => {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Alex Mercer"
-                        className={`w-full px-4 py-2.5 bg-dark-900 border rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-colors ${
+                        className={`w-full px-4 py-2.5 bg-dark-900 border rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-all duration-300 ${
                           errors.name
                             ? 'border-rose-500 focus:border-rose-500'
-                            : 'border-white/10 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400'
+                            : 'border-white/10 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:shadow-[0_0_15px_rgba(6,182,212,0.15)]'
                         }`}
                       />
                       {errors.name && (
@@ -415,10 +444,10 @@ export const Contact: React.FC = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="e.g. alex@company.com"
-                        className={`w-full px-4 py-2.5 bg-dark-900 border rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-colors ${
+                        className={`w-full px-4 py-2.5 bg-dark-900 border rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-all duration-300 ${
                           errors.email
                             ? 'border-rose-500 focus:border-rose-500'
-                            : 'border-white/10 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400'
+                            : 'border-white/10 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:shadow-[0_0_15px_rgba(6,182,212,0.15)]'
                         }`}
                       />
                       {errors.email && (
@@ -440,10 +469,10 @@ export const Contact: React.FC = () => {
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       placeholder="e.g. Backend Engineer Role / Fintech Opportunity"
-                      className={`w-full px-4 py-2.5 bg-dark-900 border rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-colors ${
+                      className={`w-full px-4 py-2.5 bg-dark-900 border rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-all duration-300 ${
                         errors.subject
                           ? 'border-rose-500 focus:border-rose-500'
-                          : 'border-white/10 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400'
+                          : 'border-white/10 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:shadow-[0_0_15px_rgba(6,182,212,0.15)]'
                       }`}
                     />
                     {errors.subject && (
@@ -464,10 +493,10 @@ export const Contact: React.FC = () => {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Hi Vikram, I came across your portfolio and wanted to discuss..."
-                      className={`w-full px-4 py-2.5 bg-dark-900 border rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-colors resize-none ${
+                      className={`w-full px-4 py-2.5 bg-dark-900 border rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-all duration-300 resize-none ${
                         errors.message
                           ? 'border-rose-500 focus:border-rose-500'
-                          : 'border-white/10 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400'
+                          : 'border-white/10 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:shadow-[0_0_15px_rgba(6,182,212,0.15)]'
                       }`}
                     />
                     {errors.message && (
@@ -491,7 +520,7 @@ export const Contact: React.FC = () => {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-dark-950 bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-300 hover:shadow-glow-cyan transition-all transform hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-dark-950 bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-300 hover:shadow-[0_8px_25px_-5px_rgba(6,182,212,0.4)] transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
                     >
                       {isSubmitting ? (
                         <>
@@ -512,7 +541,7 @@ export const Contact: React.FC = () => {
                       title="Open directly in your mail application"
                     >
                       <Mail className="w-3.5 h-3.5 text-cyan-400" />
-                      <span>Direct Mailto Client</span>
+                      <span>Direct Mail to Client</span>
                     </a>
                   </div>
 
